@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xsl:stylesheet version="1.0"
+      xmlns:xsl="http://www.w3.org/1999/XSL/Transform">
+
+    <xsl:output method="html" encoding="UTF-8" indent="yes"/>
+
+    <xsl:template match="/">
+        <html>
+        <head><title>Результаты выборки</title></head>
+        <body>
+
+            <!-- 1. Курсы, которые читает преподаватель Борисов И.О. -->
+            <h2>Курсы, которые читает преподаватель Борисов И.О.</h2>
+            <ul>
+                <xsl:for-each select="courses/course[teachers/teacher = 'Борисов И.О.']">
+                    <li><xsl:value-of select="title"/></li>
+                </xsl:for-each>
+            </ul>
+
+            <!-- 2. Курсы, где рассматривается тема XML -->
+            <h2>Курсы, в которых есть тема XML</h2>
+            <ul>
+                <xsl:for-each select="courses/course[keywords/keyword = 'XML']">
+                    <li><xsl:value-of select="title"/></li>
+                </xsl:for-each>
+            </ul>
+
+            <!-- 3. Курсы, которые читает Борисов И.О., и в них есть тема XSLT -->
+            <h2>Курсы, которые читает Борисов И.О. и содержат тему XSLT</h2>
+            <ul>
+                <xsl:for-each select="courses/course[
+                        teachers/teacher = 'Борисов И.О.'
+                        and keywords/keyword = 'XSLT'
+                    ]">
+                    <li><xsl:value-of select="title"/></li>
+                </xsl:for-each>
+            </ul>
+
+        </body>
+        </html>
+    </xsl:template>
+
+</xsl:stylesheet>
